@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuesta de Satisfacción - Restaurante</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+    }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 600px;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      text-align: center;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+      color: #444;
+    }
+    input[type="text"], input[type="email"], textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      transition: border-color 0.3s;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+    .rating {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 18px;
+      justify-content: space-between;
+    }
+    .rating input {
+      display: none;
+    }
+    .rating label {
+      flex: 1;
+      background: #f0f0f0;
+      border-radius: 6px;
+      text-align: center;
+      padding: 10px 0;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: normal;
+    }
+    .rating input:checked + label {
+      background: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #43a047;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h1>Encuesta de Satisfacción</h1>
+    <p class="subtitle">Tu opinión nos ayuda a mejorar la experiencia en nuestro restaurante</p>
+    
+    <form action="https://formspree.io/f/xyzpqrwv" method="POST">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+      <label for="email">Correo electrónico</label>
+      <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+      <label>¿Cómo calificarías la atención del personal?</label>
+      <div class="rating">
+        <input type="radio" id="atencion1" name="atencion" value="1" required>
+        <label for="atencion1">1</label>
+        <input type="radio" id="atencion2" name="atencion" value="2">
+        <label for="atencion2">2</label>
+        <input type="radio" id="atencion3" name="atencion" value="3">
+        <label for="atencion3">3</label>
+        <input type="radio" id="atencion4" name="atencion" value="4">
+        <label for="atencion4">4</label>
+        <input type="radio" id="atencion5" name="atencion" value="5">
+        <label for="atencion5">5</label>
+      </div>
+
+      <label>¿Qué te pareció la calidad de la comida?</label>
+      <div class="rating">
+        <input type="radio" id="comida1" name="comida" value="1" required>
+        <label for="comida1">1</label>
+        <input type="radio" id="comida2" name="comida" value="2">
+        <label for="comida2">2</label>
+        <input type="radio" id="comida3" name="comida" value="3">
+        <label for="comida3">3</label>
+        <input type="radio" id="comida4" name="comida" value="4">
+        <label for="comida4">4</label>
+        <input type="radio" id="comida5" name="comida" value="5">
+        <label for="comida5">5</label>
+      </div>
+
+      <label>¿Cómo valorarías el ambiente del restaurante?</label>
+      <div class="rating">
+        <input type="radio" id="ambiente1" name="ambiente" value="1" required>
+        <label for="ambiente1">1</label>
+        <input type="radio" id="ambiente2" name="ambiente" value="2">
+        <label for="ambiente2">2</label>
+        <input type="radio" id="ambiente3" name="ambiente" value="3">
+        <label for="ambiente3">3</label>
+        <input type="radio" id="ambiente4" name="ambiente" value="4">
+        <label for="ambiente4">4</label>
+        <input type="radio" id="ambiente5" name="ambiente" value="5">
+        <label for="ambiente5">5</label>
+      </div>
+
+      <label for="platillo">¿Cuál fue tu platillo favorito?</label>
+      <input type="text" id="platillo" name="platillo" placeholder="Ej. Enchiladas verdes">
+
+      <label for="comentarios">Comentarios adicionales</label>
+      <textarea id="comentarios" name="comentarios" rows="4" placeholder="Escribe aquí tus sugerencias o experiencia..."></textarea>
+
+      <button type="submit">Enviar Encuesta</button>
+    </form>
+  </div>
+
+</body>
+</html>

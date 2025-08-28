@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Stella Ristorante ⭐</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --navy: #0b1d3a;
+        --gold: #d4af37;
+        --white: #fefefe;
+        --light-gold: #f3e5ab;
+    }
+
+    * { box-sizing: border-box; margin:0; padding:0; }
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: var(--navy);
+        color: var(--white);
+    }
+
+    header {
+        background: var(--navy);
+        text-align: center;
+        padding: 40px 20px;
+        border-bottom: 2px solid var(--gold);
+    }
+    header img {
+        width: 100px; 
+        margin-bottom: 15px;
+    }
+    header h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 3em;
+        color: var(--gold);
+        margin-bottom: 10px;
+    }
+    header p {
+        font-size: 1.2em;
+        color: var(--light-gold);
+    }
+
+    nav {
+        background-color: #081533;
+        display: flex;
+        justify-content: center;
+        padding: 15px 0;
+    }
+    nav a {
+        color: var(--gold);
+        text-decoration: none;
+        margin: 0 20px;
+        font-weight: 500;
+        font-size: 1.1em;
+        position: relative;
+    }
+    nav a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        background: var(--gold);
+        left: 0;
+        bottom: -5px;
+        transition: width 0.3s;
+    }
+    nav a:hover::after {
+        width: 100%;
+    }
+
+    section {
+        padding: 50px 20px;
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    h2 {
+        font-family: 'Playfair Display', serif;
+        color: var(--gold);
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 2em;
+    }
+
+    /* Historia */
+    .history {
+        background-color: rgba(255,255,255,0.05);
+        border-left: 5px solid var(--gold);
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 50px;
+        line-height: 1.6;
+    }
+
+    /* Galería y tarjetas */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+        gap: 20px;
+    }
+    .card {
+        background-color: rgba(255,255,255,0.05);
+        border: 1px solid var(--gold);
+        border-radius: 15px;
+        overflow: hidden;
+        text-align: center;
+        position: relative;
+        transition: transform 0.3s;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0px 10px 20px rgba(0,0,0,0.5);
+    }
+    .card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        cursor: pointer;
+    }
+    .card h3 {
+        margin: 15px 0 5px;
+        font-family: 'Playfair Display', serif;
+        font-size: 1.5em;
+        color: var(--gold);
+    }
+    .card p {
+        margin: 0 10px 15px;
+        color: var(--white);
+        font-size: 1em;
+    }
+
+    /* Info extra al hacer click */
+    .info-overlay {
+        position: absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background-color: rgba(0,0,0,0.85);
+        color: var(--gold);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        font-size: 1em;
+        text-align: center;
+        opacity: 0;
+        transition: opacity 0.4s ease, transform 0.4s ease;
+        transform: scale(0.9);
+        border-radius: 15px;
+    }
+    .card.show-info .info-overlay {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* Reseñas */
+    .reviews {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    .review {
+        background-color: rgba(255,255,255,0.05);
+        border-left: 5px solid var(--gold);
+        padding: 15px 20px;
+        border-radius: 10px;
+        font-style: italic;
+    }
+
+    /* Formulario reservaciones */
+    form {
+        display: flex;
+        flex-direction: column;
+        max-width: 500px;
+        margin: auto;
+        gap: 15px;
+    }
+    input, textarea, select, button {
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--gold);
+        font-size: 1em;
+        font-family: 'Roboto', sans-serif;
+    }
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        border: 2px solid var(--light-gold);
+        background: rgba(255,255,255,0.1);
+    }
+    button {
+        background-color: var(--gold);
+        color: var(--navy);
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+    button:hover {
+        background-color: var(--light-gold);
+    }
+
+    .extra-btn {
+        display: block;
+        margin: 20px auto 0;
+        padding: 14px 25px;
+        font-size: 1.1em;
+        border-radius: 10px;
+        text-align: center;
+        text-decoration: none;
+        background-color: var(--gold);
+        color: var(--navy);
+        font-weight: bold;
+        border: none;
+        transition: background 0.3s;
+    }
+    .extra-btn:hover {
+        background-color: var(--light-gold);
+    }
+
+    footer {
+        background-color: var(--navy);
+        color: var(--gold);
+        text-align: center;
+        padding: 20px;
+        border-top: 2px solid var(--gold);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <img src="logo.png" alt="Logo La Stella">
+    <h1>La Stella Ristorante ⭐</h1>
+    <p>Especialidad en lasagna, ensaladas y vinos selectos</p>
+</header>
+
+<nav>
+    <a href="#historia">Historia</a>
+    <a href="#galeria">Galería</a>
+    <a href="#reseñas">Reseñas</a>
+    <a href="#reservas">Reservaciones</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="historia">
+    <h2>📖 Nuestra Historia</h2>
+    <div class="history">
+        La Stella Ristorante nació del sueño de una joven estudiante de gastronomía apasionada por la cocina italiana.  
+        Tras años de estudio y práctica, decidió abrir este restaurante de estrella Michelin, combinando recetas tradicionales con un toque moderno, ofreciendo experiencias culinarias únicas en cada plato.
+    </div>
+</section>
+
+<section id="galeria">
+    <h2>🍷 Nuestros Platillos y Vinos</h2>
+    <div class="gallery">
+        <!-- Lasagna Clásica -->
+        <div class="card" onclick="toggleInfo(this)">
+            <img src="imagen1.jpg" alt="Lasagna Clásica">
+            <h3>Lasagna Clásica</h3>
+            <p>Capas de pasta fresca, bechamel cremosa y carne premium.</p>
+            <div class="info-overlay">
+                Ingredientes: Pasta, Carne de res, Bechamel, Queso parmesano, Salsa de tomate.
+            </div>
+        </div>
+
+        <!-- Lasagna Vegetariana -->
+        <div class="card" onclick="toggleInfo(this)">
+            <img src="imagen2.jpg" alt="Lasagna Vegetariana">
+            <h3>Lasagna Vegetariana</h3>
+            <p>Hecha con verduras frescas y salsa artesanal.</p>
+            <div class="info-overlay">
+                Ingredientes: Pasta, Queso ricotta, Espinaca, Berenjena, Tomate.
+            </div>
+        </div>
+
+        <!-- Ensalada Gourmet -->
+        <div class="card" onclick="toggleInfo(this)">
+            <img src="imagen3.jpg" alt="Ensalada Gourmet">
+            <h3>Ensalada Gourmet</h3>
+            <p>Mezcla de verduras frescas, nueces y aderezo especial.</p>
+            <div class="info-overlay">
+                Ingredientes: Lechuga, Espinaca, Nueces, Queso de cabra, Vinagreta de miel.
+            </div>
+        </div>
+
+        <!-- Vinos -->
+        <div class="card" onclick="toggleInfo(this)">
+            <img src="imagen4.jpg" alt="Selección de Vinos">
+            <h3>Selección de Vinos</h3>
+            <p>Vinos premium cuidadosamente seleccionados.</p>
+            <div class="info-overlay">
+                Tipos: Tinto Cabernet Sauvignon, Merlot, Malbec, Blanco Chardonnay, Sauvignon Blanc.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="reseñas">
+    <h2>💬 Opiniones de Clientes</h2>
+    <div class="reviews">
+        <div class="review">"Una experiencia culinaria sublime, la lasagna y el vino fueron perfectos. ⭐⭐⭐⭐⭐" - Ana M.</div>
+        <div class="review">"El servicio impecable y los sabores exquisitos, altamente recomendado." - Carlos G.</div>
+        <div class="review">"Definitivamente un restaurante con estrella Michelin en cada detalle." - Laura P.</div>
+        <div class="review">"Las ensaladas frescas y el vino excepcional, todo de primera categoría." - Miguel R.</div>
+    </div>
+</section>
+
+<section id="reservas">
+    <h2>📅 Reservaciones</h2>
+    <form>
+        <input type="text" placeholder="Nombre completo" required>
+        <input type="email" placeholder="Correo electrónico" required>
+        <input type="date" required>
+        <select required>
+            <option value="">Número de personas</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+            <option>5+</option>
+        </select>
+        <textarea placeholder="Comentarios adicionales" rows="4"></textarea>
+        <button type="submit">Reservar Ahora</button>
+    </form>
+
+    <!-- Botón actualizado -->
+    <a href="Encuesta de satisfacción.html" class="extra-btn">Abrir Encuesta de Satisfacción</a>
+</section>
+
+<section id="contacto">
+    <h2>📍 Contacto</h2>
+    <p>Email: contacto@lastellaristorante.com</p>
+    <p>Teléfono: +52 55 9876 5432</p>
+    <p>Dirección: Av. Gourmet 123, Ciudad de la Gastronomía</p>
+</section>
+
+<footer>
+    ⭐ La Stella Ristorante – Elegancia y sabor en cada plato ⭐
+</footer>
+
+<script>
+    function toggleInfo(card) {
+        card.classList.toggle("show-info");
+    }
+</script>
+
+</body>
+</html>
